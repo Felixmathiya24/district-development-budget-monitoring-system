@@ -2,12 +2,12 @@
 ## INTRODUCTION
 The Distict Development and Budget Monitoring System is a web-based application designed to support monitoring of district development projects, budgets, expenditure and implementation progress
 ##  Projects Objectives
-1 Monitor district development projects
-2 Record approved projects budgets
-3 Tract projects expenditure
-4 Calculate remaining budget balances
-5 Monitor project implementation progress
-6 Generate financial and project reports
+- Monitor district development projects
+- Record approved projects budgets
+- Tract projects expenditure
+- Calculate remaining budget balances
+- Monitor project implementation progress
+- Generate financial and project reports
   ## Main System Modules
   - Dashboard
   - Project Management
