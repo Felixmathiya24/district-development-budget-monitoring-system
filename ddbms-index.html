@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Monitor district development projects, budgets, expenditure and implementation progress.">
+  <title>District Development and Budget Monitoring System</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="site-header">
+    <div class="header-content">
+      <div>
+        <h1>District Development and Budget Monitoring System</h1>
+        <p>District Council Management Dashboard</p>
+      </div>
+      <span class="system-label">DDBMS</span>
+    </div>
+  </header>
+
+  <nav class="main-nav" aria-label="Main navigation">
+    <a href="#dashboard">Dashboard</a>
+    <a href="#projects">Projects</a>
+    <a href="#project-entry">Add Project</a>
+    <a href="#reports">Reports</a>
+  </nav>
+
+  <main class="container">
+    <section id="dashboard" aria-labelledby="dashboard-heading">
+      <h2 id="dashboard-heading">Dashboard Overview</h2>
+      <p>Summary of district development project finances and progress.</p>
+      <div class="cards">
+        <article class="card"><h3>Total Approved Budget</h3><p class="metric" id="budget">MK 0.00</p></article>
+        <article class="card"><h3>Total Expenditure</h3><p class="metric" id="expenditure">MK 0.00</p></article>
+        <article class="card"><h3>Remaining Budget</h3><p class="metric" id="balance">MK 0.00</p></article>
+        <article class="card"><h3>Budget Utilisation</h3><p class="metric" id="utilisation">0%</p></article>
+        <article class="card"><h3>Total Projects</h3><p class="metric" id="totalProjects">0</p></article>
+        <article class="card"><h3>Completed Projects</h3><p class="metric" id="completedProjects">0</p></article>
+      </div>
+    </section>
+
+    <section id="projects" aria-labelledby="projects-heading">
+      <h2 id="projects-heading">Development Projects</h2>
+      <p>Project budgets, expenditure and implementation status.</p>
+      <div class="table-wrapper">
+        <table>
+          <thead><tr>
+            <th scope="col">Project Name</th><th scope="col">Sector</th>
+            <th scope="col">Approved Budget (MK)</th><th scope="col">Expenditure (MK)</th>
+            <th scope="col">Progress (%)</th><th scope="col">Status</th>
+          </tr></thead>
+          <tbody id="projectTable"><tr><td colspan="6">No projects have been added yet.</td></tr></tbody>
+        </table>
+      </div>
+    </section>
+
+    <section id="project-entry" aria-labelledby="entry-heading">
+      <h2 id="entry-heading">Add a Development Project</h2>
+      <p>Enter project information below. JavaScript will make this form functional.</p>
+      <form id="projectForm">
+        <div class="form-group">
+          <label for="projectName">Project name</label>
+          <input type="text" id="projectName" name="projectName" required>
+        </div>
+        <div class="form-group">
+          <label for="sector">Sector</label>
+          <select id="sector" name="sector" required>
+            <option value="">Select a sector</option>
+            <option>Education</option><option>Health</option><option>Agriculture</option>
+            <option>Water and Sanitation</option><option>Roads and Infrastructure</option><option>Other</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label for="projectBudget">Approved budget (MK)</label>
+          <input type="number" id="projectBudget" name="projectBudget" min="0" step="0.01" required>
+        </div>
+        <div class="form-group">
+          <label for="projectExpenditure">Expenditure to date (MK)</label>
+          <input type="number" id="projectExpenditure" name="projectExpenditure" min="0" step="0.01" value="0" required>
+        </div>
+        <div class="form-group">
+          <label for="projectProgress">Implementation progress (%)</label>
+          <input type="number" id="projectProgress" name="projectProgress" min="0" max="100" value="0" required>
+        </div>
+        <div class="form-group">
+          <label for="projectStatus">Project status</label>
+          <select id="projectStatus" name="projectStatus" required>
+            <option>Not Started</option><option>Ongoing</option><option>Completed</option><option>On Hold</option>
+          </select>
+        </div>
+        <button type="submit">Add Project</button>
+      </form>
+      <p id="formMessage" role="status" aria-live="polite"></p>
+    </section>
+
+    <section id="reports" aria-labelledby="reports-heading">
+      <h2 id="reports-heading">Reports</h2>
+      <p>Financial summaries and project reports will be developed in a later stage.</p>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <p>&copy; 2026 District Development and Budget Monitoring System</p>
+    <p>Learning and demonstration prototype.</p>
+  </footer>
+  <script src="script.js"></script>
+</body>
+</html>
