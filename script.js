@@ -1,4 +1,4 @@
-// District Development and Budget Monitoring System (DDBMS)
+//District Development and Budget Monitoring System (DDBMS)
 // This version matches the element IDs in index.html.
 
 document.addEventListener("DOMContentLoaded", () => {
