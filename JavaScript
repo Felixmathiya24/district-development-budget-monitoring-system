@@ -1,0 +1,209 @@
+document.addEventListener("DOMContentLoaded", function () {
+
+    const projectForm = document.getElementById("projectForm");
+    const projectTable = document.getElementById("projectTable");
+
+    const STORAGE_KEY = "ddbms_projects_v1";
+
+    let projects = [];
+
+    // Load saved projects
+    function loadProjects() {
+        try {
+            const saved = localStorage.getItem(STORAGE_KEY);
+            projects = saved ? JSON.parse(saved) : [];
+
+            if (!Array.isArray(projects)) {
+                projects = [];
+            }
+
+        } catch (error) {
+            console.error("Error loading projects:", error);
+            projects = [];
+        }
+    }
+
+    // Save projects
+    function saveProjects() {
+        localStorage.setItem(
+            STORAGE_KEY,
+            JSON.stringify(projects)
+        );
+    }
+
+    // Format currency
+    function formatMoney(amount) {
+        return "MK " + Number(amount).toLocaleString("en-MW", {
+            minimumFractionDigits: 2,
+            maximumFractionDigits: 2
+        });
+    }
+
+    // Update dashboard
+    function updateDashboard() {
+
+        const totalBudget = projects.reduce(
+            (sum, project) => sum + Number(project.budget), 0
+        );
+
+        const totalExpenditure = projects.reduce(
+            (sum, project) => sum + Number(project.expenditure), 0
+        );
+
+        const balance = totalBudget - totalExpenditure;
+
+        const utilisation = totalBudget > 0
+            ? (totalExpenditure / totalBudget) * 100
+            : 0;
+
+        const completed = projects.filter(
+            project => project.status.toLowerCase() === "completed"
+        ).length;
+
+        document.getElementById("totalProjects").textContent =
+            projects.length;
+
+        document.getElementById("completedProjects").textContent =
+            completed;
+
+        document.getElementById("budget").textContent =
+            formatMoney(totalBudget);
+
+        document.getElementById("expenditure").textContent =
+            formatMoney(totalExpenditure);
+
+        document.getElementById("balance").textContent =
+            formatMoney(balance);
+
+        document.getElementById("utilisation").textContent =
+            utilisation.toFixed(1) + "%";
+    }
+
+    // Display projects in table
+    function renderProjects() {
+
+        projectTable.innerHTML = "";
+
+        if (projects.length === 0) {
+            projectTable.innerHTML =
+                '<tr><td colspan="6">No projects registered yet.</td></tr>';
+            return;
+        }
+
+        projects.forEach(function (project, index) {
+
+            const row = document.createElement("tr");
+
+            row.innerHTML = `
+                <td></td>
+                <td></td>
+                <td></td>
+                <td></td>
+                <td></td>
+                <td></td>
+            `;
+
+            row.cells[0].textContent = project.name;
+            row.cells[1].textContent = project.sector;
+            row.cells[2].textContent = formatMoney(project.budget);
+            row.cells[3].textContent = formatMoney(project.expenditure);
+            row.cells[4].textContent = project.progress + "%";
+            row.cells[5].textContent = project.status;
+
+            const deleteButton = document.createElement("button");
+
+            deleteButton.textContent = "Delete";
+            deleteButton.type = "button";
+
+            deleteButton.addEventListener("click", function () {
+
+                if (confirm("Are you sure you want to delete this project?")) {
+
+                    projects.splice(index, 1);
+
+                    saveProjects();
+                    renderProjects();
+                    updateDashboard();
+                }
+            });
+
+            row.cells[5].appendChild(deleteButton);
+
+            projectTable.appendChild(row);
+        });
+    }
+
+    // Register new project
+    projectForm.addEventListener("submit", function (event) {
+
+        event.preventDefault();
+
+        const name = document.getElementById("projectName").value.trim();
+
+        const sector = document.getElementById("sector").value;
+
+        const budget = Number(document.getElementById("projectBudget").value);
+
+        const expenditure = Number(
+            document.getElementById("projectExpenditure").value
+        );
+
+        const progress = Number(
+            document.getElementById("projectProgress").value
+        );
+
+        const status = document.getElementById("projectStatus").value;
+
+        if (!name || !sector || !status) {
+            alert("Please complete all project details.");
+            return;
+        }
+
+        if (
+            !Number.isFinite(budget) ||
+            !Number.isFinite(expenditure) ||
+            budget < 0 ||
+            expenditure < 0
+        ) {
+            alert("Enter valid budget and expenditure amounts.");
+            return;
+        }
+
+        if (
+            !Number.isFinite(progress) ||
+            progress < 0 ||
+            progress > 100
+        ) {
+            alert("Progress must be between 0 and 100.");
+            return;
+        }
+
+        projects.push({
+            id: Date.now(),
+            name: name,
+            sector: sector,
+            budget: budget,
+            expenditure: expenditure,
+            progress: progress,
+            status: status
+        });
+
+        saveProjects();
+
+        renderProjects();
+
+        updateDashboard();
+
+        projectForm.reset();
+
+        alert("Project registered successfully!");
+    });
+
+    // Start system
+    loadProjects();
+
+    renderProjects();
+
+    updateDashboard();
+
+});
