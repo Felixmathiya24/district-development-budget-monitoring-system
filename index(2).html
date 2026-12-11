@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>District Development and Budget Monitoring System</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+<header>
+    <h1>District Development and Budget Monitoring System</h1>
+    <p>District Council Management Dashboard</p>
+</header>
+
+<main class="container">
+
+    <h2>Dashboard Overview</h2>
+
+    <section class="dashboard-cards">
+        <div class="card">
+            <h3>Total Projects</h3>
+            <p id="totalProjects">0</p>
+        </div>
+
+        <div class="card">
+            <h3>Completed Projects</h3>
+            <p id="completedProjects">0</p>
+        </div>
+
+        <div class="card">
+            <h3>Total Budget</h3>
+            <p id="budget">MK 0</p>
+        </div>
+
+        <div class="card">
+            <h3>Total Expenditure</h3>
+            <p id="expenditure">MK 0</p>
+        </div>
+
+        <div class="card">
+            <h3>Budget Balance</h3>
+            <p id="balance">MK 0</p>
+        </div>
+
+        <div class="card">
+            <h3>Budget Utilisation</h3>
+            <p id="utilisation">0%</p>
+        </div>
+    </section>
+
+    <section>
+        <h2>Project Registration</h2>
+
+        <form id="projectForm">
+            <label for="projectName">Project Name</label>
+            <input type="text" id="projectName" required>
+
+            <label for="sector">Project Sector</label>
+            <select id="sector" required>
+                <option value="">Select Sector</option>
+                <option value="Education">Education</option>
+                <option value="Health">Health</option>
+                <option value="Agriculture">Agriculture</option>
+                <option value="Water and Sanitation">Water and Sanitation</option>
+                <option value="Roads and Infrastructure">Roads and Infrastructure</option>
+                <option value="Other">Other</option>
+            </select>
+
+            <label for="projectBudget">Project Budget (MK)</label>
+            <input type="number" id="projectBudget" min="0" step="0.01" required>
+
+            <label for="projectExpenditure">Project Expenditure (MK)</label>
+            <input type="number" id="projectExpenditure" min="0" step="0.01" required>
+
+            <label for="projectProgress">Project Progress (%)</label>
+            <input type="number" id="projectProgress" min="0" max="100" step="1" required>
+
+            <label for="projectStatus">Project Status</label>
+            <select id="projectStatus" required>
+                <option value="">Select Status</option>
+                <option value="Not Started">Not Started</option>
+                <option value="Ongoing">Ongoing</option>
+                <option value="Completed">Completed</option>
+                <option value="Suspended">Suspended</option>
+            </select>
+
+            <button type="submit">Add Project</button>
+        </form>
+    </section>
+
+    <section>
+        <h2>Development Projects</h2>
+
+        <div class="table-wrapper">
+            <table>
+                <thead>
+                    <tr>
+                        <th>Project Name</th>
+                        <th>Sector</th>
+                        <th>Budget (MK)</th>
+                        <th>Expenditure (MK)</th>
+                        <th>Progress</th>
+                        <th>Status</th>
+                    </tr>
+                </thead>
+                <tbody id="projectTable"></tbody>
+            </table>
+        </div>
+    </section>
+
+</main>
+
+<footer>
+    <p>District Development and Budget Monitoring System (DDBMS)</p>
+</footer>
+
+<script src="script.js"></script>
+
+</body>
+</html>
